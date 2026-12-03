@@ -19,6 +19,7 @@ resource "signalfx_webhook_integration" "webhook_myteam" {
   url              = "https://www.example.com"
   shared_secret    = "abc1234"
   method           = "POST"
+  mtls_enabled     = true
   payload_template = <<-EOF
     {
       "incidentId": "{{{incidentId}}}"
@@ -40,6 +41,7 @@ resource "signalfx_webhook_integration" "webhook_myteam" {
 * `shared_secret` - (Optional)
 * `method` - (Optional) HTTP method used for the webhook request, such as 'GET', 'POST' and 'PUT'
 * `payload_template` - (Optional) Template for the payload to be sent with the webhook request in JSON format
+* `mtls_enabled` - (Optional) Whether mutual TLS is enabled for the webhook integration
 * `headers` - (Optional) A header to send with the request
   * `header_key` - (Required) The key of the header to send
   * `header_value` - (Required) The value of the header to send

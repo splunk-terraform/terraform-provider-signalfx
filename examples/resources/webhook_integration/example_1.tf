@@ -4,6 +4,7 @@ resource "signalfx_webhook_integration" "webhook_myteam" {
   url              = "https://www.example.com"
   shared_secret    = "abc1234"
   method           = "POST"
+  mtls_enabled     = true
   payload_template = <<-EOF
     {
       "incidentId": "{{{incidentId}}}"
