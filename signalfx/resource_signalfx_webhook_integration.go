@@ -67,6 +67,11 @@ func integrationWebhookResource() *schema.Resource {
 				Optional:    true,
 				Description: "Template for the payload to be sent with the webhook request in JSON format",
 			},
+			"mtls_enabled": {
+				Type:        schema.TypeBool,
+				Optional:    true,
+				Description: "Whether mutual TLS is enabled for the webhook integration",
+			},
 		},
 
 		Create: integrationWebhookCreate,
@@ -87,6 +92,7 @@ func getWebhookPayloadIntegration(d *schema.ResourceData) *integration.WebhookIn
 		Url:             d.Get("url").(string),
 		Method:          d.Get("method").(string),
 		PayloadTemplate: d.Get("payload_template").(string),
+		MTLSEnabled:     d.Get("mtls_enabled").(bool),
 	}
 
 	if val, ok := d.GetOk("shared_secret"); ok {
@@ -141,6 +147,9 @@ func webhookIntegrationAPIToTF(d *schema.ResourceData, og *integration.WebhookIn
 		return err
 	}
 	if err := d.Set("payload_template", og.PayloadTemplate); err != nil {
+		return err
+	}
+	if err := d.Set("mtls_enabled", og.MTLSEnabled); err != nil {
 		return err
 	}
 	if len(og.Headers) > 0 {

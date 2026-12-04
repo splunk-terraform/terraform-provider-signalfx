@@ -22,6 +22,7 @@ resource "signalfx_webhook_integration" "webhook_myteamXX" {
     name = "Webhook - My Team"
     enabled = false
     url = "https://www.example.com/v1"
+    mtls_enabled = false
     method = "GET"
     payload_template = <<-EOF
 %s EOF
@@ -38,6 +39,7 @@ resource "signalfx_webhook_integration" "webhook_myteamXX" {
     name = "Webhook - My Team NEW"
     enabled = true
     url = "https://www.example.com/v2"
+    mtls_enabled = true
     method = "POST"
     payload_template = <<-EOF
 %s EOF
@@ -62,6 +64,7 @@ func TestAccCreateUpdateIntegrationWebhook(t *testing.T) {
 					testAccCheckIntegrationWebhookResourceExists,
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "name", "Webhook - My Team"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "enabled", "false"),
+					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "mtls_enabled", "false"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "url", "https://www.example.com/v1"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "method", "GET"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "payload_template", payloadTemplate),
@@ -82,6 +85,7 @@ func TestAccCreateUpdateIntegrationWebhook(t *testing.T) {
 					testAccCheckIntegrationWebhookResourceExists,
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "name", "Webhook - My Team NEW"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "enabled", "true"),
+					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "mtls_enabled", "true"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "url", "https://www.example.com/v2"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "method", "POST"),
 					resource.TestCheckResourceAttr("signalfx_webhook_integration.webhook_myteamXX", "payload_template", payloadTemplate),
